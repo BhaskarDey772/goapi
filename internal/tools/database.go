@@ -20,15 +20,12 @@ type DatabaseInterface interface {
 	SetupDatabase() error
 }
 
-func NewDatabase() (*DatabaseInterface, error) {
-
-	var database DatabaseInterface = &mockDB{}
-
-	var err error = database.SetupDatabase()
+func NewDatabase() (DatabaseInterface, error) {
+	db := &mockDB{}
+	err := db.SetupDatabase()
 	if err != nil {
 		log.Error(err)
 		return nil, err
 	}
-
-	return &database, nil
+	return db, nil
 }
